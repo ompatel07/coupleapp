@@ -158,8 +158,8 @@ export default function ChallengesPage() {
   const dayUnlockedAt = active?.progress?.day_unlocked_at;
   const hoursElapsedLock = dayUnlockedAt 
     ? (Date.now() - new Date(dayUnlockedAt).getTime()) / (1000 * 60 * 60)
-    : 999;
-  const isDayLocked = hoursElapsedLock < 24;
+    : 999; // 999 = treat as "long time ago" = NOT locked
+  const isDayLocked = Boolean(dayUnlockedAt) && hoursElapsedLock < 24;
   const hoursRemaining = Math.max(0, 24 - hoursElapsedLock);
   const minutesRemaining = Math.round((hoursRemaining % 1) * 60);
 

@@ -135,7 +135,7 @@ export const challengeService = {
         completed: false,
         user_approved: false,
         partner_approved: false,
-        day_unlocked_at: new Date().toISOString(),
+        day_unlocked_at: null,
         missed_days: 0,
         last_activity: new Date().toISOString(),
       }, { onConflict: 'couple_id,challenge_id' })

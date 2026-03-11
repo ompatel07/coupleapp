@@ -83,7 +83,7 @@ export default function DashboardPage() {
   const hoursElapsedSinceUnlock = dayUnlockedAt
     ? (Date.now() - new Date(dayUnlockedAt).getTime()) / (1000 * 60 * 60)
     : 999;
-  const isDashboardDayLocked = hoursElapsedSinceUnlock < 24;
+  const isDashboardDayLocked = Boolean(dayUnlockedAt) && hoursElapsedSinceUnlock < 24;
   const dashboardHoursLeft = Math.max(0, 24 - hoursElapsedSinceUnlock);
   const iAlreadyApprovedToday = activeChallenge?.iApproved === true;
 
